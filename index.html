@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Донер Белекош — шаурма и донеры | Ак-Довурак</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Донер Белекош в г. Ак-Довурак — свежая шаурма и донеры. Быстро, вкусно, честно. Закажи онлайн с доставкой или самовывозом. Телефон: +7 (923) 263-36-11" />
+  <meta name="keywords" content="донер, шаурма, ак-довурак, доставка еды, заказать шаурму, донер белекош, стритфуд, тува, фастфуд, быстрая еда" />
+  <meta name="author" content="Донер Белекош" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://doner-belekosh.ru/" />
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://doner-belekosh.ru/" />
+  <meta property="og:title" content="Донер Белекош — шаурма и донеры | Ак-Довурак" />
+  <meta property="og:description" content="Свежие донеры и шаурма в Ак-Довураке. Быстрая доставка, самовывоз со скидкой -10%. Звони: +7 (923) 263-36-11" />
+  <meta property="og:site_name" content="Донер Белекош" />
+  <meta property="og:locale" content="ru_RU" />
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Донер Белекош — шаурма и донеры | Ак-Довурак" />
+  <meta name="twitter:description" content="Свежие донеры и шаурма в Ак-Довураке. Быстрая доставка, самовывоз со скидкой -10%." />
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍖</text></svg>">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍖</text></svg>">
+  
+  <!-- Theme Color -->
+  <meta name="theme-color" content="#09090b" />
+  <meta name="msapplication-TileColor" content="#09090b" />
+  
+  <!-- Geo Tags -->
+  <meta name="geo.region" content="RU-TY" />
+  <meta name="geo.placename" content="Ак-Довурак" />
+  <meta name="geo.position" content="51.1833;90.6000" />
+  <meta name="ICBM" content="51.1833, 90.6000" />
+  
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  
+  <!-- Structured Data / JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Донер Белекош",
+    "image": [],
+    "url": "https://doner-belekosh.ru",
+    "telephone": "+7-923-263-36-11",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Ак-Довурак",
+      "addressRegion": "Республика Тыва",
+      "addressCountry": "RU"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 51.1833,
+      "longitude": 90.6000
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "10:00",
+      "closes": "22:00"
+    },
+    "servesCuisine": ["Турецкая", "Фастфуд", "Стритфуд"],
+    "priceRange": "₽₽",
+    "acceptsReservations": "No",
+    "currenciesAccepted": "RUB",
+    "paymentAccepted": "Наличные, Карта"
+  }
+  </script>
+  <style>
+    :root{ color-scheme: light; }
+    html{ scroll-behavior:smooth; }
+    /* Subtle grain */
+    .grain:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
+      mix-blend-mode:multiply;
+    }
+    /* Better focus */
+    :focus-visible{ outline: 2px solid rgb(249 115 22); outline-offset: 3px; }
+    
+    /* ===== BUTTON ANIMATIONS ===== */
+    
+    /* Base button styles */
+    button, a.rounded-xl, .pickupBtn, .filterBtn {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    /* Scale effect on click */
+    button:active, a.rounded-xl:active, .pickupBtn:active, .filterBtn:active {
+      transform: scale(0.95);
+    }
+    
+    /* Ripple effect */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      transform: scale(0);
+      animation: ripple-animation 0.6s ease-out;
+      pointer-events: none;
+    }
+    
+    .ripple-dark {
+      background: rgba(0, 0, 0, 0.1);
+    }
+    
+    @keyframes ripple-animation {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+    
+    /* Hover lift effect */
+    .hover-lift {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .hover-lift:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    }
+    
+    .hover-lift:active {
+      transform: translateY(0) scale(0.98);
+    }
+    
+    /* Glow effect for primary buttons */
+    .glow-effect {
+      transition: all 0.3s ease;
+    }
+    
+    .glow-effect:hover {
+      box-shadow: 0 0 20px rgba(249, 115, 22, 0.4);
+    }
+    
+    /* Pulse animation for cart button with items */
+    @keyframes pulse-subtle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    .pulse-animation {
+      animation: pulse-subtle 2s ease-in-out infinite;
+    }
+    
+    /* Menu card animations */
+    .menuItem {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .menuItem:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      border-color: #a1a1aa;
+    }
+    
+    /* Cart dialog animation */
+    #cartDialog > div:last-child {
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    #cartDialog.hidden > div:last-child {
+      transform: translateX(100%);
+    }
+    
+    #cartDialog:not(.hidden) > div:last-child {
+      transform: translateX(0);
+    }
+    
+    /* Toast animation */
+    #toast {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    /* Filter button active state */
+    .filterBtn {
+      transition: all 0.2s ease;
+    }
+    
+    .filterBtn:hover {
+      transform: translateY(-1px);
+    }
+    
+    /* Success modal animation */
+    @keyframes modal-appear {
+      from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    
+    @keyframes modal-bg-appear {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    .modal-animate {
+      animation: modal-appear 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .modal-bg-animate {
+      animation: modal-bg-appear 0.3s ease;
+    }
+    
+    /* Bounce effect for add to cart */
+    @keyframes bounce-in {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    .bounce-in {
+      animation: bounce-in 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+    
+    /* Shake animation for errors */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+    
+    .shake {
+      animation: shake 0.5s ease-in-out;
+    }
+    
+    /* Floating animation for hero elements */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .float-animation {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    /* Stagger animation for menu items */
+    @keyframes fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .fade-up {
+      animation: fade-up 0.5s ease-out forwards;
+    }
+    
+    /* Button shine effect */
+    .shine-effect {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .shine-effect::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.3) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(30deg) translateX(-100%);
+      transition: transform 0.6s;
+    }
+    
+    .shine-effect:hover::after {
+      transform: rotate(30deg) translateX(100%);
+    }
+  </style>
+</head>
+<body class="bg-white text-zinc-900 selection:bg-orange-200 selection:text-zinc-900">
+  <!-- Top announcement -->
+  <div class="w-full bg-zinc-950 text-zinc-50">
+    <div class="mx-auto max-w-6xl px-4 py-2 text-xs sm:text-sm flex items-center justify-between gap-3">
+      <p class="truncate">Свежие донеры и шаурма в Ак-Довураке — быстро и аккуратно. Самовывоз / доставка.</p>
+      <a id="callLinkTop" class="shrink-0 underline underline-offset-4 decoration-zinc-400 hover:decoration-zinc-50" href="tel:+79232633611">+7 (923) 263-36-11</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/80 backdrop-blur border-b border-zinc-200">
+    <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between gap-4">
+      <a href="#top" class="group inline-flex items-center gap-3">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-950 text-white font-semibold tracking-tight">ДБ</span>
+        <span class="leading-tight">
+          <span class="block text-sm text-zinc-500">шаурма • донеры</span>
+          <span class="block font-semibold tracking-tight">Донер Белекош</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-zinc-600">
+        <a class="hover:text-zinc-950" href="#menu">Меню</a>
+        <a class="hover:text-zinc-950" href="#deals">Акции</a>
+        <a class="hover:text-zinc-950" href="#about">О нас</a>
+        <a class="hover:text-zinc-950" href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="openCartBtn" class="relative inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm hover:bg-zinc-50 active:bg-zinc-100" type="button" aria-haspopup="dialog" aria-controls="cartDialog">
+          <span class="font-medium">Корзина</span>
+          <span id="cartCountPill" class="hidden rounded-full bg-zinc-950 text-white text-xs px-2 py-0.5">0</span>
+        </button>
+        <button id="mobileMenuBtn" class="md:hidden inline-flex items-center justify-center rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm hover:bg-zinc-50" type="button" aria-expanded="false" aria-controls="mobileMenu">Меню</button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="md:hidden hidden border-t border-zinc-200 bg-white">
+      <div class="mx-auto max-w-6xl px-4 py-3 flex flex-col gap-2 text-sm text-zinc-700">
+        <a class="rounded-lg px-3 py-2 hover:bg-zinc-50" href="#menu">Меню</a>
+        <a class="rounded-lg px-3 py-2 hover:bg-zinc-50" href="#deals">Акции</a>
+        <a class="rounded-lg px-3 py-2 hover:bg-zinc-50" href="#about">О нас</a>
+        <a class="rounded-lg px-3 py-2 hover:bg-zinc-50" href="#contacts">Контакты</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="top" class="relative">
+    <section class="relative overflow-hidden">
+      <div class="grain absolute inset-0"></div>
+      <div class="mx-auto max-w-6xl px-4 py-14 sm:py-20 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs text-zinc-600">
+              <span class="inline-flex h-2 w-2 rounded-full bg-orange-500"></span>
+              <span>Готовим при тебе • честный вес • свежие соусы</span>
+            </div>
+            <h1 class="mt-5 text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.05]">
+              Донеры и шаурма
+              <span class="block text-zinc-500">в минималистичной подаче — максимум вкуса.</span>
+            </h1>
+            <p class="mt-5 text-base sm:text-lg text-zinc-600 max-w-xl">
+              «Донер Белекош» — быстрый и аккуратный стритфуд в Ак-Довураке: сочное мясо, хрустящие овощи, мягкий лаваш и соусы без лишнего.
+            </p>
+            <div class="mt-7 flex flex-col sm:flex-row gap-3">
+              <a href="#menu" class="inline-flex items-center justify-center rounded-xl bg-zinc-950 text-white px-5 py-3 text-sm font-medium hover:bg-zinc-800 active:bg-zinc-900">
+                Выбрать в меню
+              </a>
+              <button id="quickOrderBtn" type="button" class="inline-flex items-center justify-center rounded-xl border border-zinc-200 bg-white px-5 py-3 text-sm font-medium hover:bg-zinc-50 active:bg-zinc-100">
+                Быстрый заказ
+              </button>
+            </div>
+            <dl class="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-4">
+              <div class="rounded-2xl border border-zinc-200 p-4 bg-white/70">
+                <dt class="text-xs text-zinc-500">Среднее время</dt>
+                <dd class="mt-1 text-lg font-semibold">7–12 мин</dd>
+              </div>
+              <div class="rounded-2xl border border-zinc-200 p-4 bg-white/70">
+                <dt class="text-xs text-zinc-500">Самовывоз</dt>
+                <dd class="mt-1 text-lg font-semibold">-10%</dd>
+              </div>
+              <div class="rounded-2xl border border-zinc-200 p-4 bg-white/70 col-span-2 sm:col-span-1">
+                <dt class="text-xs text-zinc-500">Острость</dt>
+                <dd class="mt-1 text-lg font-semibold">0 / 1 / 2</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl border border-zinc-200 bg-white shadow-sm overflow-hidden">
+              <div class="p-5 sm:p-6">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <p class="text-xs text-zinc-500">Хит сегодня</p>
+                    <h2 class="mt-1 text-xl font-semibold tracking-tight">Донер «Классик»</h2>
+                    <p class="mt-2 text-sm text-zinc-600">Курица/говядина, салат, томат, марин. огурец, белый соус.</p>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs text-zinc-500">от</p>
+                    <p class="text-2xl font-semibold"><span data-price="classic">249</span> ₽</p>
+                  </div>
+                </div>
+                <div class="mt-5 grid grid-cols-2 gap-2 text-sm">
+                  <button class="rounded-xl border border-zinc-200 px-4 py-3 hover:bg-zinc-50" data-add="doner_classic">Добавить</button>
+                  <a href="#menu" class="rounded-xl bg-orange-500 text-white px-4 py-3 text-center font-medium hover:bg-orange-600">Смотреть меню</a>
+                </div>
+              </div>
+              <div class="border-t border-zinc-200 bg-zinc-50 p-5 sm:p-6">
+                <p class="text-xs text-zinc-500">Минимализм в деталях</p>
+                <ul class="mt-3 grid grid-cols-2 gap-3 text-sm text-zinc-700">
+                  <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-orange-500"></span> чистая сборка</li>
+                  <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-orange-500"></span> свежий лаваш</li>
+                  <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-orange-500"></span> соусы без «химии»</li>
+                  <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-orange-500"></span> остро по запросу</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu section -->
+    <section id="menu" class="mx-auto max-w-6xl px-4 py-14 sm:py-18">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Меню</h2>
+          <p class="mt-2 text-zinc-600 max-w-2xl">Выбери категорию, добавь в корзину, оформи заказ. Все цены — честные, без сюрпризов.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="clearCartBtn" type="button" class="rounded-xl border border-zinc-200 bg-white px-4 py-2 text-sm hover:bg-zinc-50">Очистить корзину</button>
+          <button id="scrollToCheckout" type="button" class="rounded-xl bg-zinc-950 text-white px-4 py-2 text-sm hover:bg-zinc-800">К оформлению</button>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Категории меню">
+        <button class="filterBtn rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50" data-filter="all" aria-selected="true">Все</button>
+        <button class="filterBtn rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50" data-filter="doner">Донеры</button>
+        <button class="filterBtn rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50" data-filter="shawarma">Шаурма</button>
+        <button class="filterBtn rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50" data-filter="snacks">Закуски</button>
+        <button class="filterBtn rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50" data-filter="drinks">Напитки</button>
+      </div>
+
+      <!-- Menu grid -->
+      <div id="menuGrid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <div class="mt-10 rounded-2xl border border-zinc-200 bg-zinc-50 p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-sm text-zinc-600">Итого в корзине</p>
+            <p class="mt-1 text-3xl font-semibold tracking-tight"><span id="cartTotal">0</span> ₽</p>
+            <p class="mt-1 text-xs text-zinc-500">Самовывоз: -10% (применяется при оформлении).</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="openCartBtn2" type="button" class="rounded-xl border border-zinc-200 bg-white px-5 py-3 text-sm font-medium hover:bg-zinc-50">Открыть корзину</button>
+            <a href="#checkout" class="rounded-xl bg-orange-500 text-white px-5 py-3 text-sm font-medium hover:bg-orange-600">Оформить заказ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deals -->
+    <section id="deals" class="mx-auto max-w-6xl px-4 py-14 sm:py-18">
+      <div class="flex items-end justify-between gap-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Акции</h2>
+          <p class="mt-2 text-zinc-600">Коротко, по делу. Без баннерного шума — только полезное.</p>
+        </div>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <article class="rounded-2xl border border-zinc-200 bg-white p-6">
+          <p class="text-xs text-zinc-500">Самовывоз</p>
+          <h3 class="mt-2 text-lg font-semibold">-10% на весь заказ</h3>
+          <p class="mt-2 text-sm text-zinc-600">Выбери «Самовывоз» при оформлении — скидка применится автоматически.</p>
+        </article>
+        <article class="rounded-2xl border border-zinc-200 bg-white p-6">
+          <p class="text-xs text-zinc-500">Комбо</p>
+          <h3 class="mt-2 text-lg font-semibold">Донер + напиток</h3>
+          <p class="mt-2 text-sm text-zinc-600">Добавь донер и напиток — подскажем выгодную цену на кассе/в чате.</p>
+        </article>
+        <article class="rounded-2xl border border-zinc-200 bg-white p-6">
+          <p class="text-xs text-zinc-500">Острое</p>
+          <h3 class="mt-2 text-lg font-semibold">Соус «Чили» бесплатно</h3>
+          <p class="mt-2 text-sm text-zinc-600">Скажи «острость 2» в комментарии — добавим чили-соус.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="mx-auto max-w-6xl px-4 pb-14 sm:pb-18">
+      <div class="rounded-3xl border border-zinc-200 bg-white overflow-hidden">
+        <div class="p-6 sm:p-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div class="lg:col-span-7">
+              <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">О нас</h2>
+              <p class="mt-4 text-zinc-600">
+                Мы делаем донеры и шаурму так, как сами любим: без лишнего, с правильной текстурой и балансом.
+                Важно, чтобы каждый заказ был собран чисто и быстро.
+              </p>
+              <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="rounded-2xl border border-zinc-200 bg-zinc-50 p-5">
+                  <p class="text-sm font-medium">Состав прозрачен</p>
+                  <p class="mt-2 text-sm text-zinc-600">В карточках — ингредиенты и варианты остроты.</p>
+                </div>
+                <div class="rounded-2xl border border-zinc-200 bg-zinc-50 p-5">
+                  <p class="text-sm font-medium">Скорость и стабильность</p>
+                  <p class="mt-2 text-sm text-zinc-600">Стандарты сборки — чтобы вкус был одинаковым каждый раз.</p>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl border border-zinc-200 bg-zinc-950 p-6 text-zinc-50">
+                <p class="text-xs text-zinc-300">Короткий чек‑лист</p>
+                <ul class="mt-4 space-y-3 text-sm">
+                  <li class="flex gap-2"><span class="mt-1 h-2 w-2 rounded-full bg-orange-500 shrink-0"></span><span>Мясо: курица или говядина</span></li>
+                  <li class="flex gap-2"><span class="mt-1 h-2 w-2 rounded-full bg-orange-500 shrink-0"></span><span>Овощи: свежие и хрустящие</span></li>
+                  <li class="flex gap-2"><span class="mt-1 h-2 w-2 rounded-full bg-orange-500 shrink-0"></span><span>Соусы: белый / чесночный / чили</span></li>
+                  <li class="flex gap-2"><span class="mt-1 h-2 w-2 rounded-full bg-orange-500 shrink-0"></span><span>Острость: 0 / 1 / 2</span></li>
+                </ul>
+                <div class="mt-6 grid grid-cols-2 gap-2">
+                  <a id="telegramLink" href="#" class="rounded-xl bg-white text-zinc-950 px-4 py-3 text-center text-sm font-medium hover:bg-zinc-100">Написать в Telegram</a>
+                  <a href="#menu" class="rounded-xl border border-white/15 px-4 py-3 text-center text-sm font-medium hover:bg-white/10">Заказать</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Checkout -->
+    <section id="checkout" class="mx-auto max-w-6xl px-4 pb-16">
+      <div class="flex items-end justify-between gap-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Оформление</h2>
+          <p class="mt-2 text-zinc-600">Заполни минимум данных — и мы начнём готовить твой заказ.</p>
+        </div>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <form id="checkoutForm" class="lg:col-span-7 rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-sm text-zinc-600">Имя</span>
+              <input id="customerName" required class="mt-2 w-full rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm focus:border-orange-500" placeholder="Например: Алина" />
+            </label>
+            <label class="block">
+              <span class="text-sm text-zinc-600">Телефон</span>
+              <input id="customerPhone" required inputmode="tel" class="mt-2 w-full rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm focus:border-orange-500" placeholder="+7 ..." />
+            </label>
+          </div>
+
+          <div class="mt-5">
+            <span class="text-sm text-zinc-600">Способ получения</span>
+            <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" class="pickupBtn rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm text-left hover:bg-zinc-50" data-mode="pickup" aria-pressed="true">
+                <span class="block font-medium">Самовывоз</span>
+                <span class="block text-xs text-zinc-500">Скидка -10%</span>
+              </button>
+              <button type="button" class="pickupBtn rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm text-left hover:bg-zinc-50" data-mode="delivery" aria-pressed="false">
+                <span class="block font-medium">Доставка</span>
+                <span class="block text-xs text-zinc-500">По району • уточним</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="addressBlock" class="mt-5 hidden">
+            <label class="block">
+              <span class="text-sm text-zinc-600">Адрес доставки</span>
+              <input id="customerAddress" class="mt-2 w-full rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm focus:border-orange-500" placeholder="Улица, дом, подъезд, этаж" />
+            </label>
+          </div>
+
+          <div class="mt-5">
+            <label class="block">
+              <span class="text-sm text-zinc-600">Время</span>
+              <select id="timeSelect" class="mt-2 w-full rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm focus:border-orange-500">
+                <option value="asap">Как можно скорее</option>
+                <option value="15">Через 15 минут</option>
+                <option value="30">Через 30 минут</option>
+                <option value="60">Через 60 минут</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="mt-5">
+            <label class="block">
+              <span class="text-sm text-zinc-600">Пожелания к заказу</span>
+              <p class="mt-1 text-xs text-zinc-500">Например: без лука, соус отдельно, острота 1.</p>
+              <textarea id="notes" rows="3" class="mt-2 w-full rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm focus:border-orange-500" placeholder="Комментарий к заказу..."></textarea>
+            </label>
+          </div>
+
+          <div class="mt-6 flex flex-col sm:flex-row gap-3">
+            <button id="submitOrderBtn" type="submit" class="inline-flex items-center justify-center rounded-xl bg-orange-500 text-white px-5 py-3 text-sm font-medium hover:bg-orange-600 disabled:opacity-50 disabled:cursor-not-allowed">
+              ✓ Оформить заказ
+            </button>
+            <a id="callLink" href="tel:+79232633611" class="inline-flex items-center justify-center rounded-xl border border-zinc-200 bg-white px-5 py-3 text-sm font-medium hover:bg-zinc-50">
+              Позвонить
+            </a>
+          </div>
+
+          <p class="mt-4 text-xs text-zinc-500">Нажимая «Оформить заказ», вы отправляете заказ. Мы свяжемся с вами для подтверждения.</p>
+        </form>
+
+        <aside class="lg:col-span-5 rounded-3xl border border-zinc-200 bg-zinc-50 p-6 sm:p-8">
+          <h3 class="text-lg font-semibold tracking-tight">Сводка</h3>
+          <div class="mt-4 rounded-2xl border border-zinc-200 bg-white p-5">
+            <div class="flex items-center justify-between text-sm text-zinc-600">
+              <span>Позиции</span>
+              <span id="summaryCount">0</span>
+            </div>
+            <div class="mt-2 flex items-center justify-between text-sm text-zinc-600">
+              <span>Сумма</span>
+              <span><span id="summarySubtotal">0</span> ₽</span>
+            </div>
+            <div class="mt-2 flex items-center justify-between text-sm text-zinc-600">
+              <span>Скидка (самовывоз)</span>
+              <span>-<span id="summaryDiscount">0</span> ₽</span>
+            </div>
+            <div class="mt-3 border-t border-zinc-200 pt-3 flex items-center justify-between">
+              <span class="text-sm font-medium">К оплате</span>
+              <span class="text-xl font-semibold"><span id="summaryTotal">0</span> ₽</span>
+            </div>
+          </div>
+
+          <div class="mt-4 rounded-2xl border border-zinc-200 bg-white p-5">
+            <p class="text-sm text-zinc-600">Режим работы</p>
+            <p class="mt-2 text-sm font-medium">Ежедневно: 10:00–22:00</p>
+            <p class="mt-1 text-xs text-zinc-500">В часы пик время может увеличиться.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section id="contacts" class="mx-auto max-w-6xl px-4 pb-16">
+      <div class="flex items-end justify-between gap-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Контакты</h2>
+          <p class="mt-2 text-zinc-600">Адрес и связь. Можно заменить на реальные данные за 30 секунд.</p>
+        </div>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8">
+          <div class="space-y-4">
+            <div>
+              <p class="text-xs text-zinc-500">Адрес</p>
+              <p class="mt-1 text-sm font-medium">г. Ак-Довурак</p>
+            </div>
+            <div>
+              <p class="text-xs text-zinc-500">Телефон</p>
+              <p class="mt-1 text-sm font-medium"><a class="underline underline-offset-4" href="tel:+79232633611">+7 (923) 263-36-11</a></p>
+            </div>
+            <div>
+              <p class="text-xs text-zinc-500">Telegram</p>
+              <p class="mt-1 text-sm font-medium"><a id="telegramContact" class="underline underline-offset-4" href="#">Открыть Telegram</a></p>
+            </div>
+            <div>
+              <p class="text-xs text-zinc-500">Сайт</p>
+              <p class="mt-1 text-sm font-medium">doner-Belekosh.ru</p>
+            </div>
+            <div>
+              <p class="text-xs text-zinc-500">Примечание</p>
+              <p class="mt-1 text-sm text-zinc-600">Хотите изменить меню/цены/контакты? Это можно сделать прямо в массиве данных внутри файла.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-7 rounded-3xl border border-zinc-200 bg-zinc-50 overflow-hidden">
+          <iframe
+            title="Карта Ак-Довурак"
+            class="w-full h-[320px] sm:h-[360px] border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=90.58%2C51.17%2C90.62%2C51.19&layer=mapnik&marker=51.1833%2C90.6000">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-200 bg-white">
+      <div class="mx-auto max-w-6xl px-4 py-10">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-950 text-white font-semibold tracking-tight">ДБ</span>
+            <div>
+              <p class="font-semibold tracking-tight">Донер Белекош</p>
+              <p class="text-sm text-zinc-600">г. Ак-Довурак • doner-Belekosh.ru</p>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <div class="text-sm text-zinc-600">
+              <p>© <span id="year"></span> Донер Белекош • Все права защищены</p>
+            </div>
+            <a href="admin.html" class="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-sm text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+              </svg>
+              <span>Для персонала</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Cart dialog -->
+  <div id="cartDialog" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Корзина">
+    <div id="cartOverlay" class="absolute inset-0 bg-zinc-950/40"></div>
+    <div class="absolute right-0 top-0 h-full w-full sm:w-[440px] bg-white shadow-2xl border-l border-zinc-200 flex flex-col">
+      <div class="p-5 border-b border-zinc-200 flex items-center justify-between gap-3">
+        <div>
+          <p class="text-xs text-zinc-500">Твоя корзина</p>
+          <h3 class="text-lg font-semibold tracking-tight">Заказ</h3>
+        </div>
+        <button id="closeCartBtn" type="button" class="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm hover:bg-zinc-50">Закрыть</button>
+      </div>
+
+      <div id="cartItems" class="p-5 flex-1 overflow-auto"></div>
+
+      <div class="p-5 border-t border-zinc-200 bg-zinc-50">
+        <div class="flex items-center justify-between">
+          <p class="text-sm text-zinc-600">Итого</p>
+          <p class="text-xl font-semibold"><span id="cartTotal2">0</span> ₽</p>
+        </div>
+        <div class="mt-3 grid grid-cols-2 gap-2">
+          <button id="goToCheckoutBtn" class="rounded-xl bg-zinc-950 text-white px-4 py-3 text-sm font-medium hover:bg-zinc-800" type="button">Оформить</button>
+          <button id="clearCartBtn2" class="rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm hover:bg-zinc-50" type="button">Очистить</button>
+        </div>
+        <p class="mt-3 text-xs text-zinc-500">Скидка самовывоза применяется в оформлении.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-4 z-[60] hidden">
+    <div class="rounded-2xl border border-zinc-200 bg-white shadow-lg px-4 py-3 text-sm flex items-center gap-3">
+      <span class="inline-flex h-2 w-2 rounded-full bg-orange-500"></span>
+      <p id="toastText" class="text-zinc-800">Добавлено в корзину</p>
+    </div>
+  </div>
+
+  <script>
+    // ---- Config (replace with real info) ----
+    const STORE = {
+      name: "Донер Белекош",
+      phone: "+79232633611",
+      telegramUsername: "donerbelekosh", // username в Telegram (без @)
+      address: "г. Ак-Довурак",
+      website: "doner-Belekosh.ru"
+    };
+
+    // ---- Menu data ----
+    const MENU = [
+      {
+        id: "doner_classic",
+        category: "doner",
+        title: "Донер «Классик»",
+        desc: "Курица/говядина, салат, томат, марин. огурец, белый соус.",
+        price: 249,
+        tags: ["хит", "0/1/2"]
+      },
+      {
+        id: "doner_cheese",
+        category: "doner",
+        title: "Донер «Сырный»",
+        desc: "Мясо, овощи, двойной сыр, чесночный соус.",
+        price: 279,
+        tags: ["сливочный"]
+      },
+      {
+        id: "doner_spicy",
+        category: "doner",
+        title: "Донер «Острый»",
+        desc: "Мясо, овощи, чили-соус, острота 1–2.",
+        price: 269,
+        tags: ["остро"]
+      },
+      {
+        id: "shawarma_classic",
+        category: "shawarma",
+        title: "Шаурма «Классик»",
+        desc: "Лаваш, мясо, капуста, томат, огурец, белый соус.",
+        price: 229,
+        tags: ["0/1/2"]
+      },
+      {
+        id: "shawarma_bbq",
+        category: "shawarma",
+        title: "Шаурма «BBQ»",
+        desc: "Мясо, овощи, BBQ-соус, хрустящий лук.",
+        price: 259,
+        tags: ["дымок"]
+      },
+      {
+        id: "shawarma_veggie",
+        category: "shawarma",
+        title: "Шаурма «Фалафель»",
+        desc: "Фалафель, салат, томат, тахини/чесночный соус.",
+        price: 219,
+        tags: ["без мяса"]
+      },
+      {
+        id: "snack_fries",
+        category: "snacks",
+        title: "Картофель фри",
+        desc: "Соль/паприка по желанию.",
+        price: 129,
+        tags: ["хруст"]
+      },
+      {
+        id: "snack_nuggets",
+        category: "snacks",
+        title: "Наггетсы (6 шт.)",
+        desc: "Подаются с соусом на выбор.",
+        price: 169,
+        tags: ["быстро"]
+      },
+      {
+        id: "drink_cola",
+        category: "drinks",
+        title: "Кола 0,5",
+        desc: "Охлаждённая.",
+        price: 99,
+        tags: ["лед"]
+      },
+      {
+        id: "drink_ayran",
+        category: "drinks",
+        title: "Айран",
+        desc: "Идеально к донеру.",
+        price: 89,
+        tags: ["классика"]
+      }
+    ];
+
+    // ---- State ----
+    const LS_KEY = "db_cart_v1";
+    let cart = loadCart();
+    let activeFilter = "all";
+    let fulfillmentMode = "pickup"; // pickup|delivery
+
+    // ---- Elements ----
+    const menuGrid = document.getElementById("menuGrid");
+    const toast = document.getElementById("toast");
+    const toastText = document.getElementById("toastText");
+    const cartDialog = document.getElementById("cartDialog");
+    const cartItemsEl = document.getElementById("cartItems");
+    const cartTotalEl = document.getElementById("cartTotal");
+    const cartTotal2El = document.getElementById("cartTotal2");
+    const cartCountPill = document.getElementById("cartCountPill");
+    const yearEl = document.getElementById("year");
+
+    const summaryCount = document.getElementById("summaryCount");
+    const summarySubtotal = document.getElementById("summarySubtotal");
+    const summaryDiscount = document.getElementById("summaryDiscount");
+    const summaryTotal = document.getElementById("summaryTotal");
+
+    const notesEl = document.getElementById("notes");
+
+    // Checkout
+    const checkoutForm = document.getElementById("checkoutForm");
+    const nameEl = document.getElementById("customerName");
+    const phoneEl = document.getElementById("customerPhone");
+    const addressBlock = document.getElementById("addressBlock");
+    const addressEl = document.getElementById("customerAddress");
+    const timeSelect = document.getElementById("timeSelect");
+
+    // Buttons
+    const openCartBtn = document.getElementById("openCartBtn");
+    const openCartBtn2 = document.getElementById("openCartBtn2");
+    const closeCartBtn = document.getElementById("closeCartBtn");
+    const cartOverlay = document.getElementById("cartOverlay");
+    const goToCheckoutBtn = document.getElementById("goToCheckoutBtn");
+    const clearCartBtn = document.getElementById("clearCartBtn");
+    const clearCartBtn2 = document.getElementById("clearCartBtn2");
+    const scrollToCheckout = document.getElementById("scrollToCheckout");
+    const quickOrderBtn = document.getElementById("quickOrderBtn");
+
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    // Contact links
+    const callLink = document.getElementById("callLink");
+    const callLinkTop = document.getElementById("callLinkTop");
+    const telegramContact = document.getElementById("telegramContact");
+    const telegramLink = document.getElementById("telegramLink");
+
+    // ---- Init config to DOM ----
+    callLink.href = `tel:${STORE.phone}`;
+    callLinkTop.href = `tel:${STORE.phone}`;
+
+    const tgBase = `https://t.me/${STORE.telegramUsername}`;
+    telegramContact.href = tgBase;
+    telegramLink.href = tgBase;
+
+    yearEl.textContent = new Date().getFullYear();
+
+    // ---- Render functions ----
+    function formatPrice(n){
+      return new Intl.NumberFormat("ru-RU").format(n);
+    }
+
+    function menuCard(item){
+      const tagPills = (item.tags || []).map(t => `
+        <span class="rounded-full border border-zinc-200 bg-white px-2 py-0.5 text-[11px] text-zinc-600">${escapeHtml(t)}</span>
+      `).join("");
+
+      return `
+        <article class="menuItem rounded-2xl border border-zinc-200 bg-white p-5 hover:border-zinc-300 transition" data-category="${item.category}">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h3 class="text-base font-semibold tracking-tight">${escapeHtml(item.title)}</h3>
+              <p class="mt-2 text-sm text-zinc-600">${escapeHtml(item.desc)}</p>
+              <div class="mt-3 flex flex-wrap gap-1.5">${tagPills}</div>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="text-xs text-zinc-500">цена</p>
+              <p class="text-lg font-semibold">${formatPrice(item.price)} ₽</p>
+            </div>
+          </div>
+          <div class="mt-4 grid grid-cols-2 gap-2">
+            <button class="rounded-xl bg-zinc-950 text-white px-4 py-2.5 text-sm font-medium hover:bg-zinc-800" data-add="${item.id}">Добавить</button>
+            <button class="rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm hover:bg-zinc-50" data-quick="${item.id}">+1</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderMenu(){
+      const items = MENU.filter(it => activeFilter === "all" ? true : it.category === activeFilter);
+      menuGrid.innerHTML = items.map(menuCard).join("") || `
+        <div class="rounded-2xl border border-zinc-200 bg-white p-6 text-sm text-zinc-600">В этой категории пока нет позиций.</div>
+      `;
+    }
+
+    function cartTotals(){
+      const subtotal = Object.entries(cart).reduce((sum, [id, qty]) => {
+        const item = MENU.find(m => m.id === id);
+        return sum + (item ? item.price * qty : 0);
+      }, 0);
+
+      const count = Object.values(cart).reduce((a,b) => a+b, 0);
+
+      const discount = fulfillmentMode === "pickup" ? Math.round(subtotal * 0.10) : 0;
+      const total = Math.max(0, subtotal - discount);
+
+      return { subtotal, discount, total, count };
+    }
+
+    function renderCart(){
+      const entries = Object.entries(cart).filter(([,qty]) => qty > 0);
+      if(entries.length === 0){
+        cartItemsEl.innerHTML = `
+          <div class="rounded-2xl border border-zinc-200 bg-white p-5">
+            <p class="text-sm font-medium">Корзина пуста</p>
+            <p class="mt-2 text-sm text-zinc-600">Добавь позиции из меню — и оформи заказ.</p>
+            <a href="#menu" class="mt-4 inline-flex rounded-xl bg-orange-500 text-white px-4 py-3 text-sm font-medium hover:bg-orange-600" onclick="window.__closeCart?.()">Перейти в меню</a>
+          </div>
+        `;
+      } else {
+        cartItemsEl.innerHTML = `
+          <div class="space-y-3">
+            ${entries.map(([id, qty]) => {
+              const item = MENU.find(m => m.id === id);
+              if(!item) return "";
+              return `
+                <div class="rounded-2xl border border-zinc-200 bg-white p-4">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <p class="font-medium text-sm">${escapeHtml(item.title)}</p>
+                      <p class="mt-1 text-xs text-zinc-500">${formatPrice(item.price)} ₽ • ${qty} шт.</p>
+                    </div>
+                    <button class="rounded-xl border border-zinc-200 px-3 py-2 text-xs hover:bg-zinc-50" data-remove="${id}" aria-label="Удалить">Удалить</button>
+                  </div>
+                  <div class="mt-3 flex items-center justify-between">
+                    <div class="inline-flex items-center rounded-xl border border-zinc-200 bg-white overflow-hidden">
+                      <button class="px-3 py-2 text-sm hover:bg-zinc-50" data-dec="${id}" aria-label="Уменьшить">−</button>
+                      <span class="px-3 py-2 text-sm min-w-[2.5rem] text-center">${qty}</span>
+                      <button class="px-3 py-2 text-sm hover:bg-zinc-50" data-inc="${id}" aria-label="Увеличить">+</button>
+                    </div>
+                    <p class="text-sm font-semibold">${formatPrice(item.price * qty)} ₽</p>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      const { subtotal, total, count } = cartTotals();
+      cartTotalEl.textContent = formatPrice(total);
+      cartTotal2El.textContent = formatPrice(total);
+
+      // summary
+      summaryCount.textContent = count;
+      summarySubtotal.textContent = formatPrice(subtotal);
+      summaryDiscount.textContent = formatPrice(cartTotals().discount);
+      summaryTotal.textContent = formatPrice(total);
+
+      cartCountPill.textContent = count;
+      cartCountPill.classList.toggle("hidden", count === 0);
+
+      saveCart();
+    }
+
+    function setFilter(next){
+      activeFilter = next;
+      document.querySelectorAll(".filterBtn").forEach(btn => {
+        const isActive = btn.dataset.filter === next;
+        btn.setAttribute("aria-selected", isActive ? "true" : "false");
+        btn.classList.toggle("bg-zinc-950", isActive);
+        btn.classList.toggle("text-white", isActive);
+        btn.classList.toggle("border-zinc-950", isActive);
+      });
+      renderMenu();
+    }
+
+    function showToast(msg){
+      toastText.textContent = msg;
+      toast.classList.remove("hidden");
+      toast.style.opacity = 0;
+      toast.style.transform = "translate(-50%, 8px)";
+      requestAnimationFrame(() => {
+        toast.style.transition = "opacity 220ms ease, transform 220ms ease";
+        toast.style.opacity = 1;
+        toast.style.transform = "translate(-50%, 0px)";
+      });
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        toast.style.opacity = 0;
+        toast.style.transform = "translate(-50%, 8px)";
+        setTimeout(() => toast.classList.add("hidden"), 240);
+      }, 1400);
+    }
+
+    function openCart(){
+      cartDialog.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+      closeCartBtn.focus();
+    }
+    function closeCart(){
+      cartDialog.classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+      openCartBtn.focus();
+    }
+    window.__closeCart = closeCart;
+
+    function addToCart(id, qty = 1){
+      cart[id] = (cart[id] || 0) + qty;
+      if(cart[id] <= 0) delete cart[id];
+      renderCart();
+    }
+
+    function removeFromCart(id){
+      delete cart[id];
+      renderCart();
+    }
+
+    function clearCart(){
+      cart = {};
+      renderCart();
+      showToast("Корзина очищена");
+    }
+
+    function saveCart(){
+      try{ localStorage.setItem(LS_KEY, JSON.stringify(cart)); }catch(e){}
+    }
+    function loadCart(){
+      try{ return JSON.parse(localStorage.getItem(LS_KEY) || "{}"); }catch(e){ return {}; }
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    // ---- Events ----
+    document.addEventListener("click", (e) => {
+      const addBtn = e.target.closest("[data-add]");
+      const quickBtn = e.target.closest("[data-quick]");
+      const incBtn = e.target.closest("[data-inc]");
+      const decBtn = e.target.closest("[data-dec]");
+      const removeBtn = e.target.closest("[data-remove]");
+      const filterBtn = e.target.closest(".filterBtn");
+
+      if(filterBtn){
+        setFilter(filterBtn.dataset.filter);
+        return;
+      }
+
+      if(addBtn){
+        addToCart(addBtn.dataset.add, 1);
+        showToast("Добавлено в корзину");
+        return;
+      }
+      if(quickBtn){
+        addToCart(quickBtn.dataset.quick, 1);
+        showToast("+1 в корзину");
+        return;
+      }
+      if(incBtn){
+        addToCart(incBtn.dataset.inc, 1);
+        return;
+      }
+      if(decBtn){
+        addToCart(decBtn.dataset.dec, -1);
+        return;
+      }
+      if(removeBtn){
+        removeFromCart(removeBtn.dataset.remove);
+        showToast("Удалено");
+        return;
+      }
+    });
+
+    openCartBtn.addEventListener("click", openCart);
+    openCartBtn2.addEventListener("click", openCart);
+    closeCartBtn.addEventListener("click", closeCart);
+    cartOverlay.addEventListener("click", closeCart);
+
+    document.addEventListener("keydown", (e) => {
+      if(e.key === "Escape" && !cartDialog.classList.contains("hidden")) closeCart();
+    });
+
+    goToCheckoutBtn.addEventListener("click", () => {
+      closeCart();
+      document.getElementById("checkout").scrollIntoView({ behavior: "smooth", block: "start" });
+      nameEl.focus();
+    });
+
+    clearCartBtn.addEventListener("click", clearCart);
+    clearCartBtn2.addEventListener("click", clearCart);
+
+    scrollToCheckout.addEventListener("click", () => {
+      document.getElementById("checkout").scrollIntoView({ behavior: "smooth", block: "start" });
+      nameEl.focus();
+    });
+
+    quickOrderBtn.addEventListener("click", () => {
+      openCart();
+      showToast("Добавь позиции и нажми «Оформить»");
+    });
+
+    // Mobile menu toggle
+    mobileMenuBtn.addEventListener("click", () => {
+      const expanded = mobileMenuBtn.getAttribute("aria-expanded") === "true";
+      mobileMenuBtn.setAttribute("aria-expanded", expanded ? "false" : "true");
+      mobileMenu.classList.toggle("hidden", expanded);
+    });
+    mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+      mobileMenu.classList.add("hidden");
+      mobileMenuBtn.setAttribute("aria-expanded", "false");
+    }));
+
+    // Pickup/delivery mode
+    document.querySelectorAll(".pickupBtn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        fulfillmentMode = btn.dataset.mode;
+
+        document.querySelectorAll(".pickupBtn").forEach(b => {
+          const on = b.dataset.mode === fulfillmentMode;
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          b.classList.toggle("border-zinc-950", on);
+          b.classList.toggle("bg-zinc-950", on);
+          b.classList.toggle("text-white", on);
+        });
+
+        const delivery = fulfillmentMode === "delivery";
+        addressBlock.classList.toggle("hidden", !delivery);
+        addressEl.required = delivery;
+
+        renderCart();
+      });
+    });
+
+    // Orders storage key (shared with admin panel)
+    const LS_ORDERS_KEY = "db_orders_v1";
+
+    // Generate order ID
+    function generateOrderId() {
+      const orders = JSON.parse(localStorage.getItem(LS_ORDERS_KEY) || "[]");
+      const maxId = orders.reduce((max, o) => Math.max(max, o.id || 0), 0);
+      return maxId + 1;
+    }
+
+    // Save order to localStorage
+    function saveOrder(order) {
+      const orders = JSON.parse(localStorage.getItem(LS_ORDERS_KEY) || "[]");
+      orders.push(order);
+      localStorage.setItem(LS_ORDERS_KEY, JSON.stringify(orders));
+    }
+
+    // Checkout submit -> Save order locally
+    checkoutForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const { subtotal, discount, total, count } = cartTotals();
+      if(count === 0){
+        showToast("Сначала добавь позиции в корзину");
+        document.getElementById("menu").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
+      const customerName = nameEl.value.trim();
+      const customerPhone = phoneEl.value.trim();
+      const customerAddress = addressEl.value.trim();
+      const notes = (notesEl.value || "").trim();
+      const timeVal = timeSelect.value;
+
+      const timeText = timeVal === "asap" ? "как можно скорее" : `через ${timeVal} мин`;
+
+      // Build items array
+      const items = Object.entries(cart).map(([id, qty]) => {
+        const item = MENU.find(m => m.id === id);
+        if(!item) return null;
+        return {
+          id: item.id,
+          title: item.title,
+          price: item.price,
+          qty: qty
+        };
+      }).filter(Boolean);
+
+      // Create order object
+      const order = {
+        id: generateOrderId(),
+        date: new Date().toISOString(),
+        status: "new",
+        customerName,
+        customerPhone,
+        fulfillment: fulfillmentMode,
+        address: customerAddress,
+        time: timeText,
+        items,
+        subtotal,
+        discount,
+        total,
+        notes
+      };
+
+      // Save order
+      saveOrder(order);
+
+      // Clear cart
+      cart = {};
+      saveCart();
+      renderCart();
+
+      // Reset form
+      checkoutForm.reset();
+      notesEl.value = "";
+
+      // Show success message
+      showOrderSuccess(order.id);
+    });
+
+    // Show success modal
+    function showOrderSuccess(orderId) {
+      const modal = document.createElement("div");
+      modal.className = "fixed inset-0 z-[70] flex items-center justify-center p-4";
+      modal.innerHTML = `
+        <div class="absolute inset-0 bg-zinc-950/50 modal-bg-animate" onclick="this.parentElement.remove()"></div>
+        <div class="relative bg-white rounded-3xl p-8 max-w-md w-full text-center shadow-2xl modal-animate">
+          <div class="text-6xl mb-4 bounce-in">✅</div>
+          <h3 class="text-2xl font-semibold">Заказ оформлен!</h3>
+          <p class="mt-2 text-zinc-600">Ваш заказ <strong>#${orderId}</strong> принят.</p>
+          <p class="mt-1 text-zinc-600">Мы скоро свяжемся с вами для подтверждения.</p>
+          <div class="mt-6 grid grid-cols-2 gap-3">
+            <a href="tel:${STORE.phone}" class="rounded-xl border border-zinc-200 px-4 py-3 text-sm font-medium hover:bg-zinc-50 hover-lift">
+              📞 Позвонить нам
+            </a>
+            <button onclick="this.closest('.fixed').remove()" class="rounded-xl bg-orange-500 text-white px-4 py-3 text-sm font-medium hover:bg-orange-600 hover-lift glow-effect">
+              Отлично!
+            </button>
+          </div>
+          <p class="mt-4 text-xs text-zinc-500">Телефон: ${STORE.phone}</p>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+
+    // Global hotkeys
+    document.addEventListener("keydown", (e) => {
+      if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
+        e.preventDefault();
+        document.getElementById("menu").scrollIntoView({ behavior: "smooth" });
+      }
+    });
+
+    // Also allow hero add button
+    document.querySelectorAll("[data-add]").forEach(btn => {
+      // already handled by event delegation; keep for safety
+    });
+
+    // ---- Boot ----
+    setFilter("all");
+    renderCart();
+
+    // Update hero price display from menu data
+    const classic = MENU.find(m => m.id === "doner_classic");
+    const priceEl = document.querySelector('[data-price="classic"]');
+    if(classic && priceEl) priceEl.textContent = formatPrice(classic.price);
+
+    // ---- Ripple Effect ----
+    function createRipple(event) {
+      const button = event.currentTarget;
+      const rect = button.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const x = event.clientX - rect.left - size / 2;
+      const y = event.clientY - rect.top - size / 2;
+      
+      const ripple = document.createElement('span');
+      ripple.classList.add('ripple');
+      
+      // Use dark ripple for light buttons
+      if (button.classList.contains('bg-white') || button.classList.contains('bg-zinc-50')) {
+        ripple.classList.add('ripple-dark');
+      }
+      
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = x + 'px';
+      ripple.style.top = y + 'px';
+      
+      // Remove existing ripples
+      const existingRipple = button.querySelector('.ripple');
+      if (existingRipple) existingRipple.remove();
+      
+      button.appendChild(ripple);
+      
+      // Remove ripple after animation
+      setTimeout(() => ripple.remove(), 600);
+    }
+
+    // Add ripple to all buttons
+    document.querySelectorAll('button, a.rounded-xl, [data-add], [data-quick]').forEach(btn => {
+      btn.addEventListener('click', createRipple);
+    });
+
+    // Add hover-lift class to main CTA buttons
+    document.querySelectorAll('.bg-orange-500, .bg-zinc-950').forEach(btn => {
+      if (btn.tagName === 'BUTTON' || btn.tagName === 'A') {
+        btn.classList.add('hover-lift', 'shine-effect');
+      }
+    });
+
+    // Add glow effect to orange buttons
+    document.querySelectorAll('.bg-orange-500').forEach(btn => {
+      btn.classList.add('glow-effect');
+    });
+
+    // Animate menu items on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const menuObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('fade-up');
+          }, index * 100);
+          menuObserver.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    // Observe menu items after render
+    function observeMenuItems() {
+      document.querySelectorAll('.menuItem').forEach(item => {
+        item.style.opacity = '0';
+        menuObserver.observe(item);
+      });
+    }
+
+    // Re-run observer when menu is rendered
+    const originalRenderMenu = renderMenu;
+    renderMenu = function() {
+      originalRenderMenu();
+      setTimeout(observeMenuItems, 50);
+    };
+    
+    // Initial observation
+    setTimeout(observeMenuItems, 100);
+
+    // Pulse animation for cart when items added
+    function pulseCart() {
+      const cartBtn = document.getElementById('openCartBtn');
+      cartBtn.classList.add('pulse-animation');
+      setTimeout(() => cartBtn.classList.remove('pulse-animation'), 2000);
+    }
+
+    // Override addToCart to add pulse
+    const originalAddToCart = addToCart;
+    addToCart = function(id, qty) {
+      originalAddToCart(id, qty);
+      if (qty > 0) pulseCart();
+    };
+  </script>
+</body>
+</html>
